@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Cup 2026 Command Centre</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">FIFA World Cup 2026</p>
+      <h1>World Cup Command Centre</h1>
+      <p class="lede">Fixtures, live scores, match stats, odds, UK TV schedule, group tables and knockout bracket in one shareable app.</p>
+      <div class="status-row">
+        <span id="liveStatus" class="pill warn">Live stats not connected</span>
+        <span id="lastUpdated" class="pill">Last updated: local data only</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <strong>Admin tools</strong>
+      <button id="syncBtn" class="primary">Refresh live stats</button>
+      <button id="exportBtn">Export data</button>
+      <button id="importBtn">Import data</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button id="resetBtn" class="danger">Reset local edits</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <input id="search" placeholder="Search team, match, venue, broadcaster..." />
+    <select id="teamFilter"><option value="">All teams</option></select>
+    <select id="stageFilter">
+      <option value="">All stages</option>
+      <option>Group</option>
+      <option>Round of 32</option>
+      <option>Round of 16</option>
+      <option>Quarter-final</option>
+      <option>Semi-final</option>
+      <option>Third Place Playoff</option>
+      <option>Final</option>
+    </select>
+    <select id="tvFilter"><option value="">All TV</option><option>BBC</option><option>ITV</option><option>BBC / ITV</option><option>TBC</option></select>
+  </section>
+
+  <nav class="tabs" aria-label="Views">
+    <button class="tab active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="fixtures">Fixtures</button>
+    <button class="tab" data-view="live">Live centre</button>
+    <button class="tab" data-view="tables">Tables</button>
+    <button class="tab" data-view="bracket">Bracket</button>
+    <button class="tab" data-view="odds">Odds</button>
+    <button class="tab" data-view="tv">UK TV</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="dashboard" class="view active">
+      <div class="cards">
+        <article class="metric"><span>Matches</span><strong id="matchCount">104</strong></article>
+        <article class="metric"><span>Completed</span><strong id="doneCount">0</strong></article>
+        <article class="metric"><span>Goals entered</span><strong id="goalCount">0</strong></article>
+        <article class="metric"><span>Live stat rows</span><strong id="statCount">0</strong></article>
+        <article class="metric"><span>Odds rows</span><strong id="oddsCount">0</strong></article>
+      </div>
+      <div class="grid two">
+        <section class="panel"><h2>Next fixture</h2><div id="nextFixture"></div></section>
+        <section class="panel"><h2>How live data works</h2><p>The app can connect to API-Football or Sportmonks. Add your API key in Settings. For public hosting, use the included Netlify function so your key is not exposed in the browser.</p></section>
+      </div>
+      <section class="panel"><h2>Today and upcoming</h2><div id="upcomingList" class="match-list"></div></section>
+    </section>
+
+    <section id="fixtures" class="view"><div class="panel table-wrap"><table id="fixturesTable"></table></div></section>
+    <section id="live" class="view"><div id="liveCards" class="live-grid"></div></section>
+    <section id="tables" class="view"><div id="standings" class="standings"></div></section>
+    <section id="bracket" class="view"><div id="bracketGrid" class="bracket"></div></section>
+    <section id="odds" class="view"><div class="panel"><p class="muted">Odds can be entered manually or imported from a data provider. They are for tracking only, not betting advice.</p><div class="table-wrap"><table id="oddsTable"></table></div></div></section>
+    <section id="tv" class="view"><div class="panel table-wrap"><table id="tvTable"></table></div></section>
+
+    <section id="settings" class="view">
+      <div class="grid two">
+        <section class="panel form-panel">
+          <h2>Live data provider</h2>
+          <label>Provider<select id="provider"><option value="none">None</option><option value="api-football">API-Football</option><option value="sportmonks">Sportmonks</option></select></label>
+          <label>API key<input id="apiKey" type="password" placeholder="Paste your API key" autocomplete="off" /></label>
+          <label>Optional proxy URL<input id="proxyUrl" placeholder="/.netlify/functions/live-stats" /></label>
+          <label>Auto refresh<select id="refreshInterval"><option value="0">Off</option><option value="30">Every 30 seconds</option><option value="60">Every 60 seconds</option><option value="120">Every 2 minutes</option></select></label>
+          <button id="saveSettings" class="primary">Save settings</button>
+          <p class="muted small">Browser-only keys are visible to users. Use the Netlify proxy for a shared public link.</p>
+        </section>
+        <section class="panel">
+          <h2>Deployment checklist</h2>
+          <ol class="checklist">
+            <li>Upload this folder to GitHub or Netlify.</li>
+            <li>Add your sports API key as an environment variable if using Netlify.</li>
+            <li>Set the proxy URL to <code>/.netlify/functions/live-stats</code>.</li>
+            <li>Open the public link and click Refresh live stats.</li>
+          </ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Built for internal tournament tracking. Verify TV schedules, odds and stats with official sources before publishing externally.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
